@@ -1,0 +1,970 @@
+<!-- DUMUC Garage DEV - RO ZZT12RO4 -->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DUMUC Garage DEV - Báo Giá Sửa Chữa ZZT12RO4</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        ivory: {
+                            canvas: '#F2F1EC',
+                            bg: '#FAF9F5',
+                            subtle: '#F4F3EE',
+                        },
+                        line: {
+                            DEFAULT: '#E6E5E0',
+                            strong: '#D4D3CD',
+                        },
+                        ink: {
+                            primary: '#141413',
+                            secondary: '#52514E',
+                            muted: '#787773',
+                        },
+                        /* Duy nhất 1 màu nhấn xuyên suốt toàn giao diện */
+                        accent: {
+                            DEFAULT: '#15803D',
+                            hover: '#166534',
+                            tint: '#F1F7F3',
+                            border: '#C9E2D2',
+                        }
+                    },
+                    boxShadow: {
+                        subtle: '0 1px 2px rgba(20, 20, 19, 0.04)',
+                        modal: '0 8px 24px rgba(20, 20, 19, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            -webkit-font-smoothing: antialiased;
+        }
+        .tabular {
+            font-variant-numeric: tabular-nums;
+        }
+        /* Chuyển động phẳng, dứt khoát cho hộp thoại chức năng */
+        .sheet-open {
+            transform: translateY(0%);
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .sheet-closed {
+            transform: translateY(105%);
+            transition: transform 0.18s ease-in;
+        }
+    </style>
+</head>
+<body class="bg-ivory-canvas text-ink-primary font-sans selection:bg-accent-tint selection:text-accent">
+
+    <!-- =================================================================== -->
+    <!-- KHUNG ĐIỆN THOẠI TRUNG TÂM (LƯỚI 8PT • NỀN TRẮNG NGÀ • VIỀN 1PX)     -->
+    <!-- =================================================================== -->
+    <div class="max-w-[440px] mx-auto min-h-screen bg-ivory-bg sm:border-x sm:border-line pb-8">
+
+        <!-- KHỐI GHIM CỐ ĐỊNH ĐẦU TRANG: SMART BANNER + HEADER -->
+        <div class="sticky top-0 z-30">
+            <!-- =========================================================== -->
+            <!-- SMART BANNER CỐ ĐỊNH (1 DÒNG • MÀU BẮT MẮT • LINK APP STORE) -->
+            <!-- =========================================================== -->
+            <a href="https://apps.apple.com/us/app/dumuc/id6813362339"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="w-full min-h-[38px] px-2.5 py-2 bg-gradient-to-r from-[#1E3A8A] via-[#1D4ED8] to-[#0284C7] hover:brightness-110 active:brightness-95 text-white border-b border-blue-900/20 shadow-sm flex items-center justify-center gap-1.5 transition-all select-none">
+                <i class="fa-solid fa-mobile-screen-button text-[#FDE047] text-[11px] shrink-0"></i>
+                <span class="text-[clamp(9.5px,2.55vw,11px)] font-semibold tracking-tight leading-none whitespace-nowrap">
+                    Tải App <strong class="text-[#FDE047] font-bold">DUMUC (Miễn phí)</strong> – Nhận báo tiến độ &amp; giữ trọn hồ sơ xe
+                </span>
+            </a>
+
+            <!-- =============================================================== -->
+            <!-- 1. HEADER: ĐỊNH DANH GARAGE (CHỈ XEM) + NÚT CHỈ ĐƯỜNG           -->
+            <!-- =============================================================== -->
+            <header class="bg-white border-b border-line px-4 py-4">
+                <!-- Dòng 1: Tên công ty trên cùng 1 dòng + Nút Chỉ đường -->
+            <p class="text-[11px] sm:text-xs text-ink-secondary mt-2 leading-normal flex items-center gap-1.5 whitespace-nowrap">
+                <i class="fa-solid fa-location-dot text-ink-muted shrink-0"></i>
+                <span>25 Chế Lan Viên, Phường Tây Thạnh, TP. Hồ Chí Minh</span>
+            </p>
+
+            <!-- Thông tin liên hệ Garage hiển thị đầy đủ, không cắt chữ -->
+            <div class="mt-3 pt-2.5 border-t border-line grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-ink-muted tabular items-center">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                    <span>SĐT: <strong class="text-ink-primary font-medium">0900109809</strong></span>
+                    <button type="button" onclick="showToast('Đang gọi 0900109809...')" aria-label="Gọi 0900109809" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-accent-tint hover:bg-accent-border/50 active:bg-accent-border text-accent border border-accent-border font-semibold text-[11px] leading-tight shrink-0 transition-colors">
+                        <i class="fa-solid fa-phone text-[10px]"></i>
+                        <span>Gọi</span>
+                    </button>
+                </div>
+                    <div class="break-words">MST: <strong class="text-ink-primary font-medium">0101243150-731</strong></div>
+                    <div class="break-words">Email: <strong class="text-ink-primary font-medium">dev@gmail.com</strong></div>
+                </div>
+            </header>
+        </div>
+
+        <!-- NỘI DUNG CHÍNH: KHOẢNG CÁCH CHUẨN LƯỚI 8PT (16PX / 24PX) -->
+        <main class="p-4 space-y-4">
+
+            <!-- =========================================================== -->
+            <!-- 2 & 3. SỐ RO, TIẾN ĐỘ TỰ ĐỘNG (KHÔNG CLICK) & THỜI GIAN     -->
+            <!-- =========================================================== -->
+            <section class="bg-white rounded-lg p-4 border border-line shadow-subtle space-y-4">
+                <!-- Hàng đầu: Số RO trên cùng 1 dòng -->
+                <div class="flex items-center justify-between gap-2 whitespace-nowrap">
+                    <span class="text-xs text-ink-muted font-normal">Số RO</span>
+                    <span class="text-base font-bold text-ink-primary tracking-tight tabular">ZZT12RO4</span>
+                </div>
+
+                <!-- Thanh tiến trình 5 bước (CHỈ XEM - Hiển thị rõ giai đoạn hiện tại) -->
+                <div class="pt-4 border-t border-line select-none pointer-events-none">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="text-xs font-medium text-ink-primary">Tiến độ hồ sơ</span>
+                        <span id="currentStageBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-accent-tint border border-accent-border text-[11px] font-semibold text-accent whitespace-nowrap">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                            <span>Giai đoạn: Báo giá</span>
+                        </span>
+                    </div>
+
+                    <div class="relative">
+                        <!-- Đường nối tiến độ -->
+                        <div class="absolute top-3 left-[10%] right-[10%] h-[2px] bg-line" aria-hidden="true">
+                            <div id="stepperProgressLine" class="h-full bg-accent transition-all duration-300" style="width: 25%;"></div>
+                        </div>
+                        <div class="relative grid grid-cols-5 gap-1.5 items-start" id="stepperGrid">
+                            <!-- Render dạng thẻ tĩnh <div> bằng JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thời gian nhận xe & Dự kiến giao xe -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-4 border-t border-line tabular">
+                    <div class="bg-ivory-subtle rounded-md p-3 border border-line">
+                        <span class="text-xs text-ink-muted block">Nhận xe</span>
+                        <span class="text-xs font-semibold text-ink-primary mt-1 block">10:46, 02/12/2026</span>
+                    </div>
+                    <div class="bg-accent-tint rounded-md p-3 border border-accent-border">
+                        <span class="text-xs text-ink-secondary block">Dự kiến giao xe</span>
+                        <span class="text-xs font-semibold text-accent mt-1 block">15:30, 02/12/2026</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================== -->
+            <!-- 4. CỐ VẤN DỊCH VỤ VINH CHẾ + 2 NÚT [NHẮN ZALO] [GỌI ĐIỆN]   -->
+            <!-- =========================================================== -->
+            <section class="bg-white rounded-lg p-4 border border-line shadow-subtle">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <!-- Avatar phẳng, đơn sắc -->
+                        <div class="w-9 h-9 rounded-md bg-ivory-subtle border border-line flex items-center justify-center shrink-0 overflow-hidden">
+                            <svg viewBox="0 0 64 64" class="w-7 h-7" aria-hidden="true">
+                                <circle cx="32" cy="23" r="11" fill="#52514E"/>
+                                <path d="M14 56c2-11 10-17 18-17s16 6 18 17" fill="#787773"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[11px] text-ink-muted block leading-tight whitespace-nowrap">Cố vấn dịch vụ</span>
+                            <h2 class="text-sm font-semibold text-ink-primary leading-tight mt-0.5 whitespace-nowrap">Vinh Chế</h2>
+                        </div>
+                    </div>
+
+                    <!-- 2 Nút thao tác nhanh nằm trên cùng 1 dòng với Cố vấn dịch vụ -->
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="showToast('Đang mở Zalo nhắn tin với CVDV Vinh Chế...')" class="h-8 px-2.5 rounded-md bg-white hover:bg-ivory-subtle active:bg-line/50 text-ink-primary font-medium text-[11px] inline-flex items-center justify-center gap-1 border border-line-strong shadow-subtle transition-colors whitespace-nowrap">
+                            <i class="fa-regular fa-comment-dots text-ink-secondary text-[11px]"></i>
+                            <span>Nhắn Zalo</span>
+                        </button>
+                        <button type="button" onclick="showToast('Đang gọi CVDV Vinh Chế...')" class="h-8 px-2.5 rounded-md bg-accent hover:bg-accent-hover text-white font-medium text-[11px] inline-flex items-center justify-center gap-1 shadow-subtle transition-colors whitespace-nowrap">
+                            <i class="fa-solid fa-phone text-[10px]"></i>
+                            <span>Gọi điện</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================== -->
+            <!-- 5 & 6. THÔNG TIN XE, KHÁCH HÀNG (CHỈ XEM) + NÚT BỔ SUNG VAT -->
+            <!-- =========================================================== -->
+            <section class="bg-white rounded-lg p-4 border border-line shadow-subtle space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-line">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-ivory-subtle border border-ink-primary rounded px-2.5 py-1.5 text-center shrink-0">
+                            <span class="text-xs font-bold tracking-wider text-ink-primary tabular block">51H-11112</span>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-semibold text-ink-primary break-words">Toyota Vios</h3>
+                            <p class="text-xs text-ink-secondary mt-0.5">Màu Bạc • SX 2021</p>
+                        </div>
+                    </div>
+                    <div class="text-left sm:text-right tabular">
+                        <span class="text-xs text-ink-muted block">ODO lúc nhận</span>
+                        <strong class="text-sm text-ink-primary font-semibold mt-0.5 block">45,230 km</strong>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 text-xs">
+                    <div class="break-words">
+                        <span class="text-ink-muted block">Số khung</span>
+                        <span class="font-medium text-ink-primary font-mono tabular mt-1 block">RL4***892</span>
+                    </div>
+                    <div class="break-words">
+                        <span class="text-ink-muted block">Số điện thoại</span>
+                        <span class="font-medium text-ink-primary tabular mt-1 block">090***123</span>
+                    </div>
+                    <div class="break-words">
+                        <span class="text-ink-muted block">Khách hàng</span>
+                        <span class="font-medium text-ink-primary mt-1 block">Trần Lâm</span>
+                    </div>
+                    <div class="break-words">
+                        <span class="text-ink-muted block">Lái xe</span>
+                        <span class="font-medium text-ink-primary mt-1 block">Trần Lâm</span>
+                    </div>
+                </div>
+
+                <!-- Thông tin hóa đơn + Nút điều chỉnh (Hiển thị đầy đủ, không cắt chữ) -->
+                <div class="pt-4 border-t border-line space-y-2">
+                    <div class="flex flex-col gap-1">
+                        <span class="text-xs font-medium text-ink-primary">Thông tin hóa đơn</span>
+                        <span id="vatStatusText" class="text-xs text-ink-muted break-words leading-normal">Chưa đăng ký</span>
+                    </div>
+                    <button type="button" onclick="openVatModal()" class="w-full min-h-[40px] px-4 py-2 rounded-md bg-white hover:bg-ivory-subtle active:bg-line/50 text-ink-primary border border-line-strong font-medium text-xs shadow-subtle transition-colors">
+                        <span id="vatBtnLabel">Xem thông tin hóa đơn</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- =========================================================== -->
+            <!-- NÚT HIỆN TRẠNG TỪNG HẠNG MỤC (KÈM HÌNH ẢNH)                 -->
+            <!-- =========================================================== -->
+            <div>
+                <button type="button" onclick="openInspectionModal()" class="w-full min-h-[44px] px-3 py-3 rounded-lg bg-white hover:bg-ivory-subtle active:bg-line/50 text-ink-primary border border-line-strong font-semibold text-xs shadow-subtle inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors">
+                    <i class="fa-solid fa-clipboard-check text-accent text-sm shrink-0"></i>
+                    <span class="whitespace-nowrap">Hiện trạng từng hạng mục (Kèm hình ảnh)</span>
+                </button>
+            </div>
+
+            <!-- =========================================================== -->
+            <!-- 10 & 11. CHI TIẾT BÁO GIÁ SỬA CHỮA (GRID CƠ BẢN - CHỈ XEM)   -->
+            <!-- =========================================================== -->
+            <section class="bg-white rounded-lg p-4 border border-line shadow-subtle space-y-4">
+                <div>
+                    <h3 class="text-sm font-semibold text-ink-primary">Chi tiết báo giá sửa chữa</h3>
+                </div>
+
+                <!-- Bảng Grid cơ bản: STT, Tên vật tư/dịch vụ, Số lượng, Đơn giá, Thành tiền -->
+                <div class="rounded-md border border-line overflow-x-auto">
+                    <table class="w-full border-collapse text-xs tabular">
+                        <thead>
+                            <tr class="bg-ivory-subtle border-b border-line text-[11px] font-semibold text-ink-secondary">
+                                <th class="py-2.5 px-2 text-center border-r border-line w-9">STT</th>
+                                <th class="py-2.5 px-2.5 text-left border-r border-line">Tên vật tư/dịch vụ</th>
+                                <th class="py-2.5 px-2 text-center border-r border-line w-14">Số lượng</th>
+                                <th class="py-2.5 px-2 text-right border-r border-line whitespace-nowrap">Đơn giá</th>
+                                <th class="py-2.5 px-2 text-right whitespace-nowrap">Thành tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-line">
+                            <tr>
+                                <td class="py-3 px-2 text-center text-ink-secondary border-r border-line align-top">1</td>
+                                <td class="py-3 px-2.5 text-left font-medium text-ink-primary border-r border-line break-words align-top">Bầu sarvo (Bầu trợ lực phanh)</td>
+                                <td class="py-3 px-2 text-center text-ink-primary border-r border-line align-top">1</td>
+                                <td class="py-3 px-2 text-right text-ink-primary border-r border-line whitespace-nowrap align-top">500,000đ</td>
+                                <td class="py-3 px-2 text-right font-semibold text-ink-primary whitespace-nowrap align-top">500,000đ</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Tổng hợp chi phí -->
+                <div class="bg-ivory-subtle rounded-md p-4 space-y-2 text-xs border border-line tabular">
+                    <div class="flex justify-between gap-2 text-ink-secondary">
+                        <span>Cộng tiền hàng & công</span>
+                        <span class="font-medium text-ink-primary">500,000đ</span>
+                    </div>
+                    <div class="flex justify-between gap-2 text-ink-secondary">
+                        <span>Giảm giá / Voucher</span>
+                        <span class="font-medium text-ink-primary">0đ</span>
+                    </div>
+                    <div class="flex justify-between gap-2 text-ink-secondary pb-2 border-b border-line">
+                        <span>Thuế GTGT (8%)</span>
+                        <span class="font-medium text-ink-primary">40,000đ</span>
+                    </div>
+                    <div class="flex justify-between items-baseline gap-2 pt-1">
+                        <span class="text-sm font-semibold text-ink-primary">Tổng tiền thanh toán</span>
+                        <span class="text-lg font-bold text-accent">540,000đ</span>
+                    </div>
+                    <p class="text-xs text-ink-muted text-right break-words">
+                        Năm trăm bốn mươi nghìn đồng
+                    </p>
+                </div>
+            </section>
+
+            <!-- =========================================================== -->
+            <!-- NÚT ĐÁNH GIÁ CHẤT LƯỢNG DỊCH VỤ                             -->
+            <!-- =========================================================== -->
+            <div>
+                <button type="button" onclick="openRatingModal()" class="w-full min-h-[44px] px-3 py-3 rounded-lg bg-white hover:bg-ivory-subtle active:bg-line/50 text-ink-primary border border-line-strong font-semibold text-xs shadow-subtle inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors">
+                    <i class="fa-regular fa-star text-accent text-sm shrink-0"></i>
+                    <span class="whitespace-nowrap">Đánh giá chất lượng dịch vụ</span>
+                </button>
+            </div>
+
+            <!-- Chân trang tĩnh -->
+            <footer class="text-center text-xs text-ink-muted pt-2 pb-4 break-words">
+                Hồ sơ điện tử RO: ZZT12RO4 • CÔNG TY TNHH SÀI GÒN GARAGE
+            </footer>
+        </main>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- HỘP THOẠI BOTTOM SHEET PHẲNG (KHÔNG KÍNH MỜ, BO GÓC 8PX)            -->
+    <!-- =================================================================== -->
+    <div id="sheetBackdrop" onclick="closeSheet()" class="fixed inset-0 bg-ink-primary/40 z-50 hidden items-end justify-center p-2 sm:p-4">
+        <div id="sheetPanel" onclick="event.stopPropagation()" class="w-full max-w-[424px] bg-white rounded-lg border border-line p-6 shadow-modal sheet-closed max-h-[85vh] overflow-y-auto">
+            <div id="sheetBody"></div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TOAST THÔNG BÁO PHẲNG                                               -->
+    <!-- =================================================================== -->
+    <div id="toastWrap" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-opacity duration-200 w-[92%] max-w-[400px]">
+        <div class="bg-ink-primary text-white text-xs font-medium px-4 py-3 rounded-md shadow-modal flex items-center gap-2.5">
+            <i class="fa-solid fa-check text-white shrink-0"></i>
+            <span id="toastText" class="leading-snug break-words">Đã cập nhật</span>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- JAVASCRIPT: CHỈ XỬ LÝ KHI KHÁCH BẤM VÀO CÁC NÚT CHỨC NĂNG           -->
+    <!-- =================================================================== -->
+    <script>
+        const state = {
+            currentStep: 2, // Mặc định Bước 2: Báo giá (Khách không thể tự click đổi bước)
+            vatData: {
+                isCompany: false,
+                personal: {
+                    buyerName: 'Trần Lâm',
+                    email: 'tranlam@gmail.com',
+                    address: '25 Nguyễn Hữu Thọ, Quận 7, TP.HCM',
+                    taxCode: '8123456789',
+                    cccd: '079090001234',
+                    phone: '0908111123'
+                },
+                company: {
+                    taxCode: '0316889900',
+                    unitName: 'Công ty TNHH Thương Mại Trần Lâm',
+                    address: '120 Cộng Hòa, Tân Bình, TP.HCM',
+                    email: 'ketoan@congty.vn'
+                }
+            }
+        };
+
+        // Hàm xử lý ký tự đặc biệt an toàn cho thuộc tính input
+        function escapeAttr(val) {
+            return String(val || '')
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        // Danh sách 5 bước tiến độ hồ sơ (Chỉ xem)
+        const workflowSteps = [
+            { step: 1, name: 'Tiếp nhận' },
+            { step: 2, name: 'Báo giá' },
+            { step: 3, name: 'Lệnh sửa chữa' },
+            { step: 4, name: 'Nghiệm thu nội bộ' },
+            { step: 5, name: 'Quyết toán' }
+        ];
+
+        // Vẽ thanh tiến trình 5 bước phẳng, hiển thị rõ giai đoạn đang xử lý
+        function renderStepper() {
+            const grid = document.getElementById('stepperGrid');
+            if (!grid) return;
+
+            const activeStepObj = workflowSteps.find(s => s.step === state.currentStep);
+            const stageBadge = document.getElementById('currentStageBadge');
+            if (stageBadge && activeStepObj) {
+                stageBadge.innerHTML = `
+                    <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                    <span>Giai đoạn: ${activeStepObj.name}</span>
+                `;
+            }
+
+            const progressLine = document.getElementById('stepperProgressLine');
+            if (progressLine) {
+                const percent = ((state.currentStep - 1) / (workflowSteps.length - 1)) * 100;
+                progressLine.style.width = `${percent}%`;
+            }
+
+            grid.innerHTML = workflowSteps.map(item => {
+                const isDone = item.step < state.currentStep;
+                const isCurrent = item.step === state.currentStep;
+
+                let circleHtml = '';
+                let labelClass = 'text-ink-muted font-normal';
+
+                if (isDone) {
+                    circleHtml = `
+                        <div class="w-6 h-6 rounded-full bg-accent text-white flex items-center justify-center text-[10px] shadow-subtle">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                    `;
+                    labelClass = 'text-ink-primary font-medium';
+                } else if (isCurrent) {
+                    circleHtml = `
+                        <div class="w-6 h-6 rounded-full bg-accent text-white ring-4 ring-accent-tint flex items-center justify-center text-[11px] font-bold tabular shadow-subtle">
+                            ${item.step}
+                        </div>
+                    `;
+                    labelClass = 'text-accent font-semibold';
+                } else {
+                    circleHtml = `
+                        <div class="w-6 h-6 rounded-full bg-white border border-line-strong text-ink-muted flex items-center justify-center text-[11px] font-medium tabular">
+                            ${item.step}
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="flex flex-col items-center text-center">
+                        ${circleHtml}
+                        <span class="mt-1.5 text-[10px] leading-tight break-words ${labelClass}">
+                            ${item.name}
+                        </span>
+                        ${isCurrent ? `
+                            <span class="mt-1 px-1.5 py-0.5 rounded bg-accent-tint border border-accent-border text-[9px] font-semibold text-accent leading-none whitespace-nowrap">
+                                Hiện tại
+                            </span>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Mở hộp thoại Xem thông tin hóa đơn (Chế độ chỉ xem - Read-only)
+        function openVatModal() {
+            const p = state.vatData.personal;
+            openSheet(`
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between gap-2 pb-3 border-b border-line">
+                        <div>
+                            <h3 class="text-sm font-bold text-ink-primary">Thông tin hóa đơn</h3>
+                            <p class="text-[11px] text-ink-muted mt-0.5">Chế độ chỉ xem • Hồ sơ RO ZZT12RO4</p>
+                        </div>
+                        <button type="button" onclick="closeSheet()" aria-label="Đóng" class="w-8 h-8 rounded-md bg-ivory-subtle hover:bg-line/60 text-ink-secondary flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-xmark text-sm"></i>
+                        </button>
+                    </div>
+
+                    <!-- Thông tin cá nhân (Read-only) -->
+                    <div class="space-y-3">
+                        <div class="text-xs font-semibold text-ink-primary">Thông tin cá nhân</div>
+
+                        <div class="space-y-2.5 text-xs">
+                            <div>
+                                <label class="block text-[11px] text-ink-muted mb-1">Người mua hàng</label>
+                                <input type="text" readonly value="${escapeAttr(p.buyerName)}" class="w-full h-9 px-3 rounded-md bg-ivory-subtle border border-line text-ink-primary font-medium focus:outline-none cursor-default">
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] text-ink-muted mb-1">Email</label>
+                                <input type="text" readonly value="${escapeAttr(p.email)}" class="w-full h-9 px-3 rounded-md bg-ivory-subtle border border-line text-ink-primary font-medium focus:outline-none cursor-default">
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] text-ink-muted mb-1">Địa chỉ</label>
+                                <input type="text" readonly value="${escapeAttr(p.address)}" class="w-full h-9 px-3 rounded-md bg-ivory-subtle border border-line text-ink-primary font-medium focus:outline-none cursor-default">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-[11px] text-ink-muted mb-1">Mã số thuế</label>
+                                    <input type="text" readonly value="${escapeAttr(p.taxCode)}" class="w-full h-9 px-3 rounded-md bg-ivory-subtle border border-line text-ink-primary font-medium tabular focus:outline-none cursor-default">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-ink-muted mb-1">Số CCCD</label>
+                                    <input type="text" readonly value="${escapeAttr(p.cccd)}" class="w-full h-9 px-3 rounded-md bg-ivory-subtle border border-line text-ink-primary font-medium tabular focus:outline-none cursor-default">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] text-ink-muted mb-1">Số điện thoại</label>
+                                <input type="text" readonly value="${escapeAttr(p.phone)}" class="w-full h-9 px-3 rounded-md bg-ivory-subtle border border-line text-ink-primary font-medium tabular focus:outline-none cursor-default">
+                            </div>
+                        </div>
+
+                        <!-- Nút Xem trước hóa đơn đặt ngay dưới field Số điện thoại -->
+                        <div class="pt-1">
+                            <button type="button" onclick="previewVatInvoice()" class="w-full min-h-[40px] px-4 py-2 rounded-md bg-accent hover:bg-accent-hover text-white font-semibold text-xs inline-flex items-center justify-center gap-2 shadow-subtle transition-colors">
+                                <i class="fa-regular fa-file-lines"></i>
+                                <span>Xem trước hóa đơn</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Lưu ý xuất hóa đơn -->
+                    <div class="bg-ivory-subtle rounded-md p-3.5 border border-line space-y-1.5">
+                        <div class="text-xs font-semibold text-ink-primary">Lưu ý:</div>
+                        <ul class="text-[11px] text-ink-secondary space-y-1 list-disc pl-4 leading-relaxed">
+                            <li>Chỉ nhận thông tin xuất hóa đơn trong ngày hoàn tất dịch vụ.</li>
+                            <li>Cung cấp chính xác Email để nhận hóa đơn điện tử.</li>
+                            <li>Hóa đơn Công ty: điền đúng Tên công ty, Mã số thuế, Địa chỉ.</li>
+                            <li>Cần điều chỉnh, vui lòng liên hệ Cố vấn dịch vụ.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Cố vấn dịch vụ: Nút nhắn Zalo và nút Gọi điện -->
+                    <div class="pt-3 border-t border-line flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <span class="text-[11px] text-ink-muted block">Cố vấn dịch vụ</span>
+                            <span class="text-xs font-semibold text-ink-primary block mt-0.5">Vinh Chế</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="showToast('Đang mở Zalo nhắn tin với CVDV Vinh Chế...')" class="h-8 px-2.5 rounded-md bg-white hover:bg-ivory-subtle text-ink-primary font-medium text-[11px] inline-flex items-center gap-1 border border-line-strong shadow-subtle transition-colors whitespace-nowrap">
+                                <i class="fa-regular fa-comment-dots text-ink-secondary text-[11px]"></i>
+                                <span>Nhắn Zalo</span>
+                            </button>
+                            <button type="button" onclick="showToast('Đang gọi CVDV Vinh Chế...')" class="h-8 px-2.5 rounded-md bg-accent hover:bg-accent-hover text-white font-medium text-[11px] inline-flex items-center gap-1 shadow-subtle transition-colors whitespace-nowrap">
+                                <i class="fa-solid fa-phone text-[10px]"></i>
+                                <span>Gọi điện</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `);
+        }
+
+        // Xem trước mẫu hóa đơn điện tử nháp
+        function previewVatInvoice() {
+            const p = state.vatData.personal;
+            openSheet(`
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between gap-2 pb-3 border-b border-line">
+                        <div>
+                            <h3 class="text-sm font-bold text-ink-primary">Bản xem trước hóa đơn GTGT</h3>
+                            <p class="text-[11px] text-ink-muted mt-0.5">Bản nháp đối chiếu thông tin • Chưa phát hành chính thức</p>
+                        </div>
+                        <button type="button" onclick="closeSheet()" aria-label="Đóng" class="w-8 h-8 rounded-md bg-ivory-subtle hover:bg-line/60 text-ink-secondary flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-xmark text-sm"></i>
+                        </button>
+                    </div>
+
+                    <div class="rounded-md border border-line bg-white p-3.5 space-y-3 text-xs tabular">
+                        <div class="text-center border-b border-line pb-2.5">
+                            <div class="font-bold text-ink-primary text-xs">HÓA ĐƠN GIÁ TRỊ GIA TĂNG (BẢN NHÁP)</div>
+                            <div class="text-[11px] text-ink-muted mt-0.5">Ký hiệu: 1C26TYY • Ngày 02/12/2026</div>
+                        </div>
+
+                        <div class="space-y-1 text-[11px]">
+                            <div class="text-ink-muted">Đơn vị bán: <strong class="text-ink-primary font-semibold">CÔNG TY TNHH SÀI GÒN GARAGE</strong></div>
+                            <div class="text-ink-muted">MST: <span class="text-ink-primary">0101243150-731</span></div>
+                            <div class="text-ink-muted">Địa chỉ: <span class="text-ink-primary">25 Chế Lan Viên, Phường Tây Thạnh, TP. Hồ Chí Minh</span></div>
+                        </div>
+
+                        <div class="pt-2 border-t border-line space-y-1 text-[11px]">
+                            <div class="text-ink-muted">Người mua hàng: <strong class="text-ink-primary font-semibold">${escapeAttr(p.buyerName)}</strong></div>
+                            <div class="text-ink-muted">MST / CCCD: <span class="text-ink-primary">${escapeAttr(p.taxCode)} / ${escapeAttr(p.cccd)}</span></div>
+                            <div class="text-ink-muted">Địa chỉ: <span class="text-ink-primary">${escapeAttr(p.address)}</span></div>
+                            <div class="text-ink-muted">Email nhận HĐ: <span class="text-ink-primary">${escapeAttr(p.email)}</span></div>
+                        </div>
+
+                        <div class="pt-2 border-t border-line">
+                            <div class="flex justify-between text-[11px] py-1">
+                                <span class="text-ink-primary font-medium">1. Bầu sarvo (Bầu trợ lực phanh) x 1 Cái</span>
+                                <span class="text-ink-primary font-semibold">500,000đ</span>
+                            </div>
+                            <div class="flex justify-between text-[11px] text-ink-secondary py-1 border-t border-line mt-1">
+                                <span>Thuế suất GTGT 8%</span>
+                                <span>40,000đ</span>
+                            </div>
+                            <div class="flex justify-between text-xs font-bold text-accent pt-1.5 border-t border-line">
+                                <span>Tổng cộng tiền thanh toán</span>
+                                <span>540,000đ</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thông báo quan trọng bên dưới Tổng cộng tiền thanh toán (1 dòng) -->
+                    <div class="rounded-md bg-red-50 border border-red-200 px-2.5 py-2 flex items-center gap-1.5 text-red-700">
+                        <i class="fa-solid fa-circle-exclamation text-[11px] shrink-0"></i>
+                        <p class="text-[9.5px] sm:text-[11px] font-semibold tracking-tight leading-none whitespace-nowrap">
+                            Cần điều chỉnh thông tin hóa đơn, vui lòng liên hệ Cố vấn dịch vụ
+                        </p>
+                    </div>
+
+                    <!-- Cố vấn dịch vụ: Nhắn Zalo và Gọi điện -->
+                    <div class="pt-3 border-t border-line flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <span class="text-[11px] text-ink-muted block">Cố vấn dịch vụ</span>
+                            <span class="text-xs font-semibold text-ink-primary block mt-0.5">Vinh Chế</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="showToast('Đang mở Zalo nhắn tin với CVDV Vinh Chế...')" class="h-8 px-2.5 rounded-md bg-white hover:bg-ivory-subtle text-ink-primary font-medium text-[11px] inline-flex items-center gap-1 border border-line-strong shadow-subtle transition-colors whitespace-nowrap">
+                                <i class="fa-regular fa-comment-dots text-ink-secondary text-[11px]"></i>
+                                <span>Nhắn Zalo</span>
+                            </button>
+                            <button type="button" onclick="showToast('Đang gọi CVDV Vinh Chế...')" class="h-8 px-2.5 rounded-md bg-accent hover:bg-accent-hover text-white font-medium text-[11px] inline-flex items-center gap-1 shadow-subtle transition-colors whitespace-nowrap">
+                                <i class="fa-solid fa-phone text-[10px]"></i>
+                                <span>Gọi điện</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="openVatModal()" class="min-h-[38px] px-3 py-2 rounded-md bg-white hover:bg-ivory-subtle text-ink-primary border border-line-strong font-medium text-xs transition-colors">
+                            Quay lại
+                        </button>
+                        <button type="button" onclick="closeSheet()" class="min-h-[38px] px-3 py-2 rounded-md bg-accent hover:bg-accent-hover text-white font-semibold text-xs transition-colors">
+                            Đóng
+                        </button>
+                    </div>
+                </div>
+            `);
+        }
+
+        // Mở hộp thoại Hiện trạng từng hạng mục (Kèm hình ảnh)
+        function openInspectionModal() {
+            const items = [
+                {
+                    title: '1. Bầu sarvo (Bầu trợ lực phanh)',
+                    status: 'Cần thay thế',
+                    statusClass: 'bg-accent-tint text-accent border-accent-border',
+                    time: '10:52, 02/12/2026',
+                    note: 'Rách màng chân không bầu trợ lực phanh gây mất trợ lực, chân phanh cứng bất thường.',
+                    svgCaption: 'Ảnh thực tế bầu trợ lực phanh trên xe 51H-11112',
+                    svgIcon: '<circle cx="80" cy="40" r="24" fill="#E6E5E0" stroke="#52514E" stroke-width="2"/><circle cx="80" cy="40" r="10" fill="#15803D"/><rect x="104" y="34" width="26" height="12" rx="2" fill="#787773"/>'
+                },
+                {
+                    title: '2. Khoang động cơ',
+                    status: 'Bình thường',
+                    statusClass: 'bg-ivory-subtle text-ink-secondary border-line',
+                    time: '10:47, 02/12/2026',
+                    note: 'Mức dầu động cơ và nước làm mát đạt tiêu chuẩn, không phát hiện rò rỉ.',
+                    svgCaption: 'Ảnh tiếp nhận khoang động cơ lúc 10:47',
+                    svgIcon: '<rect x="35" y="20" width="90" height="40" rx="6" fill="#E6E5E0" stroke="#52514E" stroke-width="2"/><line x1="50" y1="32" x2="110" y2="32" stroke="#787773" stroke-width="2"/><line x1="50" y1="46" x2="110" y2="46" stroke="#787773" stroke-width="2"/>'
+                },
+                {
+                    title: '3. Khoang cabin & Taplo',
+                    status: 'Bình thường',
+                    statusClass: 'bg-ivory-subtle text-ink-secondary border-line',
+                    time: '10:47, 02/12/2026',
+                    note: 'ODO lúc nhận 45,230 km, không để lại tư trang giá trị trên xe.',
+                    svgCaption: 'Ảnh tiếp nhận taplo & khoang cabin lúc 10:47',
+                    svgIcon: '<rect x="30" y="22" width="100" height="36" rx="18" fill="#E6E5E0" stroke="#52514E" stroke-width="2"/><circle cx="62" cy="40" r="9" fill="#FAF9F5" stroke="#52514E" stroke-width="1.5"/><circle cx="98" cy="40" r="9" fill="#FAF9F5" stroke="#52514E" stroke-width="1.5"/>'
+                },
+                {
+                    title: '4. Ngoại thất xung quanh xe',
+                    status: 'Có vết xước cũ',
+                    statusClass: 'bg-ivory-subtle text-ink-primary border-line-strong',
+                    time: '10:47, 02/12/2026',
+                    note: 'Cản trước bên phụ có vết xước nhẹ 5cm từ trước khi tiếp nhận.',
+                    svgCaption: 'Ảnh chụp 4 góc ngoại thất lúc 10:47',
+                    svgIcon: '<path d="M32 48 L44 26 L116 26 L128 48 Z" fill="#E6E5E0" stroke="#52514E" stroke-width="2"/><circle cx="52" cy="50" r="8" fill="#52514E"/><circle cx="108" cy="50" r="8" fill="#52514E"/>'
+                },
+                {
+                    title: '5. Cốp xe & Bộ đồ nghề',
+                    status: 'Đầy đủ',
+                    statusClass: 'bg-ivory-subtle text-ink-secondary border-line',
+                    time: '10:47, 02/12/2026',
+                    note: 'Đủ lốp dự phòng và bộ dụng cụ tháo lắp tiêu chuẩn theo xe.',
+                    svgCaption: 'Ảnh kiểm tra cốp xe lúc 10:47',
+                    svgIcon: '<rect x="40" y="24" width="80" height="32" rx="4" fill="#E6E5E0" stroke="#52514E" stroke-width="2"/><circle cx="80" cy="40" r="10" fill="#FAF9F5" stroke="#52514E" stroke-width="2"/>'
+                }
+            ];
+
+            openSheet(`
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between gap-2 pb-3 border-b border-line">
+                        <div>
+                            <h3 class="text-sm font-bold text-ink-primary">Hiện trạng từng hạng mục</h3>
+                            <p class="text-[11px] text-ink-muted mt-0.5">Biển số 51H-11112 • Kèm hình ảnh ghi nhận</p>
+                        </div>
+                        <button type="button" onclick="closeSheet()" aria-label="Đóng" class="w-8 h-8 rounded-md bg-ivory-subtle hover:bg-line/60 text-ink-secondary flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-xmark text-sm"></i>
+                        </button>
+                    </div>
+
+                    <div class="space-y-3">
+                        ${items.map(it => `
+                            <div class="rounded-md border border-line bg-white p-3 space-y-2.5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <span class="text-xs font-semibold text-ink-primary leading-snug">${it.title}</span>
+                                    <span class="px-2 py-0.5 rounded border text-[10px] font-semibold whitespace-nowrap shrink-0 ${it.statusClass}">
+                                        ${it.status}
+                                    </span>
+                                </div>
+                                <p class="text-[11px] text-ink-secondary leading-relaxed">${it.note}</p>
+                                <div class="rounded bg-ivory-subtle border border-line p-2.5 flex flex-col items-center">
+                                    <svg viewBox="0 0 160 72" class="w-full h-16" aria-hidden="true">
+                                        ${it.svgIcon}
+                                    </svg>
+                                    <div class="w-full flex items-center justify-between text-[10px] text-ink-muted mt-1.5 pt-1.5 border-t border-line tabular">
+                                        <span>${it.svgCaption}</span>
+                                        <span>${it.time}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <button type="button" onclick="closeSheet()" class="w-full min-h-[40px] px-4 py-2 rounded-md bg-ink-primary text-white font-semibold text-xs transition-colors">
+                        Đóng
+                    </button>
+                </div>
+            `);
+        }
+
+        // Mở hộp thoại Đặt lịch lần tới
+        function openBookingModal() {
+            openSheet(`
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between gap-2 pb-3 border-b border-line">
+                        <div>
+                            <h3 class="text-sm font-bold text-ink-primary">Đặt lịch kiểm tra lần tới</h3>
+                            <p class="text-[11px] text-ink-muted mt-0.5">Xe 51H-11112 • Khuyến nghị mốc 50,000 km</p>
+                        </div>
+                        <button type="button" onclick="closeSheet()" aria-label="Đóng" class="w-8 h-8 rounded-md bg-ivory-subtle hover:bg-line/60 text-ink-secondary flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-xmark text-sm"></i>
+                        </button>
+                    </div>
+
+                    <div class="bg-ivory-subtle rounded-md p-3.5 border border-line space-y-1.5 text-xs">
+                        <div class="font-semibold text-ink-primary">Nội dung khuyến nghị kỹ thuật:</div>
+                        <p class="text-ink-secondary leading-relaxed">
+                            Kiểm tra độ dày má phanh trước (hiện còn khoảng 30%) khi xe đạt mốc <strong class="text-ink-primary">50,000 km</strong>.
+                        </p>
+                    </div>
+
+                    <div class="space-y-2.5 text-xs">
+                        <div>
+                            <label class="block text-[11px] text-ink-muted mb-1">Ngày dự kiến đến xưởng</label>
+                            <input type="date" id="bookingDateInput" value="2027-02-15" class="w-full h-9 px-3 rounded-md bg-white border border-line-strong text-ink-primary font-medium tabular focus:outline-none focus:border-accent">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-ink-muted mb-1">Khung giờ ưu tiên</label>
+                            <select id="bookingSlotInput" class="w-full h-9 px-3 rounded-md bg-white border border-line-strong text-ink-primary font-medium focus:outline-none focus:border-accent">
+                                <option value="08:30 - Buổi sáng">08:30 - Buổi sáng</option>
+                                <option value="10:00 - Buổi sáng">10:00 - Buổi sáng</option>
+                                <option value="14:00 - Buổi chiều">14:00 - Buổi chiều</option>
+                                <option value="15:30 - Buổi chiều">15:30 - Buổi chiều</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <button type="button" onclick="closeSheet()" class="min-h-[40px] px-3 py-2 rounded-md bg-white hover:bg-ivory-subtle text-ink-primary border border-line-strong font-medium text-xs transition-colors">
+                            Hủy
+                        </button>
+                        <button type="button" onclick="confirmBooking()" class="min-h-[40px] px-3 py-2 rounded-md bg-accent hover:bg-accent-hover text-white font-semibold text-xs shadow-subtle transition-colors">
+                            Gửi yêu cầu đặt lịch
+                        </button>
+                    </div>
+                </div>
+            `);
+        }
+
+        function confirmBooking() {
+            const dateEl = document.getElementById('bookingDateInput');
+            const slotEl = document.getElementById('bookingSlotInput');
+            const dateVal = dateEl ? dateEl.value : '15/02/2027';
+            const slotVal = slotEl ? slotEl.value : '08:30';
+            closeSheet();
+            showToast(`Đã gửi lịch hẹn (${dateVal} • ${slotVal}) tới CVDV Vinh Chế`);
+        }
+
+        // Mở hộp thoại Đánh giá chất lượng dịch vụ (Dạng tick 3 mức độ hài lòng & 5 tiêu chí)
+        let selectedSatisfaction = 'Hài lòng';
+        let selectedRatingCriteria = [];
+        const satisfactionLevels = ['Hài lòng', 'Bình thường', 'Chưa hài lòng'];
+        const ratingCriteriaList = ['Tư vấn', 'Báo giá', 'Đúng hẹn', 'Nhân sự', 'Chi phí'];
+
+        const satisfactionHeadings = {
+            'Hài lòng': 'Điểm Quý khách hài lòng',
+            'Bình thường': 'Điểm Quý khách thấy bình thường',
+            'Chưa hài lòng': 'Điểm Quý khách chưa hài lòng'
+        };
+
+        function renderSatisfactionOptions() {
+            const group = document.getElementById('satisfactionTickGroup');
+            if (!group) return;
+
+            group.innerHTML = satisfactionLevels.map(level => {
+                const isChecked = selectedSatisfaction === level;
+                return `
+                    <button type="button" onclick="selectSatisfactionLevel('${level}')" role="checkbox" aria-checked="${isChecked}" class="w-full min-h-[40px] px-3 py-2 rounded-md border ${isChecked ? 'bg-accent-tint border-accent-border text-ink-primary' : 'bg-white border-line text-ink-secondary hover:bg-ivory-subtle'} flex items-center gap-2.5 text-left transition-colors">
+                        <span class="w-4 h-4 rounded border ${isChecked ? 'bg-accent border-accent text-white' : 'bg-white border-line-strong text-transparent'} flex items-center justify-center shrink-0 transition-colors">
+                            <i class="fa-solid fa-check text-[10px]"></i>
+                        </span>
+                        <span class="text-xs ${isChecked ? 'font-semibold text-ink-primary' : 'font-medium text-ink-secondary'}">${level}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderRatingCriteria() {
+            const headingEl = document.getElementById('ratingCriteriaHeading');
+            const criteriaGroup = document.getElementById('ratingCriteriaTickGroup');
+            if (headingEl) {
+                headingEl.textContent = satisfactionHeadings[selectedSatisfaction] || 'Điểm Quý khách hài lòng';
+            }
+            if (!criteriaGroup) return;
+
+            criteriaGroup.innerHTML = ratingCriteriaList.map(item => {
+                const isChecked = selectedRatingCriteria.includes(item);
+                return `
+                    <button type="button" onclick="toggleRatingCriterion('${item}')" role="checkbox" aria-checked="${isChecked}" class="min-h-[38px] px-3 py-2 rounded-md border ${isChecked ? 'bg-accent-tint border-accent-border text-ink-primary' : 'bg-white border-line text-ink-secondary hover:bg-ivory-subtle'} flex items-center gap-2 text-left transition-colors">
+                        <span class="w-4 h-4 rounded border ${isChecked ? 'bg-accent border-accent text-white' : 'bg-white border-line-strong text-transparent'} flex items-center justify-center shrink-0 transition-colors">
+                            <i class="fa-solid fa-check text-[10px]"></i>
+                        </span>
+                        <span class="text-xs ${isChecked ? 'font-semibold text-ink-primary' : 'font-medium text-ink-secondary'}">${item}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectSatisfactionLevel(level) {
+            selectedSatisfaction = level;
+            selectedRatingCriteria = [];
+            renderSatisfactionOptions();
+            renderRatingCriteria();
+        }
+
+        function toggleRatingCriterion(item) {
+            const idx = selectedRatingCriteria.indexOf(item);
+            if (idx > -1) {
+                selectedRatingCriteria.splice(idx, 1);
+            } else {
+                selectedRatingCriteria.push(item);
+            }
+            renderRatingCriteria();
+        }
+
+        function openRatingModal() {
+            selectedSatisfaction = 'Hài lòng';
+            selectedRatingCriteria = [];
+            openSheet(`
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between gap-2 pb-3 border-b border-line">
+                        <div>
+                            <h3 class="text-sm font-bold text-ink-primary">Đánh giá chất lượng dịch vụ</h3>
+                            <p class="text-[11px] text-ink-muted mt-0.5">Hồ sơ RO ZZT12RO4 • CVDV Vinh Chế</p>
+                        </div>
+                        <button type="button" onclick="closeSheet()" aria-label="Đóng" class="w-8 h-8 rounded-md bg-ivory-subtle hover:bg-line/60 text-ink-secondary flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-xmark text-sm"></i>
+                        </button>
+                    </div>
+
+                    <div class="bg-ivory-subtle rounded-md p-3.5 border border-line space-y-2.5">
+                        <span class="text-xs font-medium text-ink-secondary block">Mức độ hài lòng của Quý khách</span>
+                        <div id="satisfactionTickGroup" class="space-y-2"></div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <span id="ratingCriteriaHeading" class="block text-xs font-medium text-ink-secondary">Điểm Quý khách hài lòng</span>
+                        <div id="ratingCriteriaTickGroup" class="grid grid-cols-2 gap-2"></div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] text-ink-muted mb-1">Góp ý thêm (Không bắt buộc)</label>
+                        <textarea id="ratingNoteInput" rows="2" placeholder="Nhập nhận xét của Quý khách về dịch vụ..." class="w-full p-2.5 rounded-md bg-white border border-line-strong text-xs text-ink-primary focus:outline-none focus:border-accent"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <button type="button" onclick="closeSheet()" class="min-h-[40px] px-3 py-2 rounded-md bg-white hover:bg-ivory-subtle text-ink-primary border border-line-strong font-medium text-xs transition-colors">
+                            Đóng
+                        </button>
+                        <button type="button" onclick="submitServiceRating()" class="min-h-[40px] px-3 py-2 rounded-md bg-accent hover:bg-accent-hover text-white font-semibold text-xs shadow-subtle transition-colors">
+                            Gửi đánh giá
+                        </button>
+                    </div>
+                </div>
+            `);
+            renderSatisfactionOptions();
+            renderRatingCriteria();
+        }
+
+        function submitServiceRating() {
+            closeSheet();
+            const detailText = selectedRatingCriteria.length > 0 ? ` (${selectedRatingCriteria.join(', ')})` : '';
+            showToast(`Cảm ơn Quý khách đã đánh giá "${selectedSatisfaction}"${detailText} cho hồ sơ ZZT12RO4`);
+        }
+
+        // Điều khiển mở/đóng Bottom Sheet
+        function openSheet(htmlContent) {
+            const backdrop = document.getElementById('sheetBackdrop');
+            const panel = document.getElementById('sheetPanel');
+            const body = document.getElementById('sheetBody');
+            if (!backdrop || !panel || !body) return;
+
+            body.innerHTML = htmlContent;
+            backdrop.classList.remove('hidden');
+            backdrop.classList.add('flex');
+
+            requestAnimationFrame(() => {
+                panel.classList.remove('sheet-closed');
+                panel.classList.add('sheet-open');
+            });
+        }
+
+        function closeSheet() {
+            const backdrop = document.getElementById('sheetBackdrop');
+            const panel = document.getElementById('sheetPanel');
+            if (!backdrop || !panel) return;
+
+            panel.classList.remove('sheet-open');
+            panel.classList.add('sheet-closed');
+
+            setTimeout(() => {
+                backdrop.classList.add('hidden');
+                backdrop.classList.remove('flex');
+            }, 180);
+        }
+
+        // Hiển thị thông báo Toast gọn nhẹ
+        let toastTimer = null;
+        function showToast(message) {
+            const wrap = document.getElementById('toastWrap');
+            const text = document.getElementById('toastText');
+            if (!wrap || !text) return;
+
+            text.textContent = message;
+            wrap.classList.remove('opacity-0');
+            wrap.classList.add('opacity-100');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                wrap.classList.remove('opacity-100');
+                wrap.classList.add('opacity-0');
+            }, 2600);
+        }
+
+        // Khởi tạo giao diện khi tải trang
+        window.onload = function () {
+            try {
+                renderStepper();
+            } catch (err) {
+                console.error('Lỗi khởi tạo giao diện:', err);
+            }
+        };
+    </script>
+</body>
+</html>
